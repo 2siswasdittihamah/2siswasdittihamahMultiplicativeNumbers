@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplicative Numbers — Bahasa Inggris & Arab</title>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #013220; /* hijau tua */
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      background-color: #014d33;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    header img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #ffff66;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #cce6c2;
+    }
+    main {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+      flex: 1; /* agar main memakan sisa space */
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: rgba(255,255,255,0.05);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #fff;
+      text-align: center;
+    }
+    th {
+      background-color: rgba(255,255,255,0.1);
+      color: #ffff99;
+    }
+    tr:nth-child(even) {
+      background-color: rgba(255,255,255,0.05);
+    }
+    h2 {
+      color: #ccffcc;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .controls {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .controls button {
+      padding: 10px 20px;
+      margin: 5px;
+      background-color: #228B22;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .controls button:hover {
+      background-color: #32CD32;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #014d33;
+      font-size: 0.9rem;
+      color: #cce6c2;
+    }
+
+    /* Cetak PDF agar jelas */
+    @media print {
+      body {
+        background-color: #fff !important;
+        color: #000 !important;
+      }
+      header, footer {
+        background-color: #fff !important;
+        color: #000 !important;
+        box-shadow: none;
+      }
+      table, th, td {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="LOGO SDIT 2023.png" alt="Logo Sekolah">
+    <h1>Multiplicative Numbers</h1>
+    <p>Belajar Angka Perkalian dalam Bahasa Inggris dan Arab</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="downloadXlsx">Download Excel</button>
+      <button onclick="window.print()">Cetak PDF</button>
+    </div>
+
+    <h2>Tabel Multiplicative Numbers</h2>
+    <table id="tableData">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>English</th>
+          <th>Cara Baca (IPA)</th>
+          <th>عَرَبِيّ (بِالْحَرَكَاتِ)</th>
+          <th>Artinya</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>once</td>
+          <td>/wʌns/</td>
+          <td>مَرَّة وَاحِدَة</td>
+          <td>satu kali</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>twice</td>
+          <td>/twaɪs/</td>
+          <td>مَرَّتَانِ</td>
+          <td>dua kali</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>three times</td>
+          <td>/θriː taɪmz/</td>
+          <td>ثَلَاث مَرَّات</td>
+          <td>tiga kali</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>four times</td>
+          <td>/fɔːr taɪmz/</td>
+          <td>أَرْبَع مَرَّات</td>
+          <td>empat kali</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>five times</td>
+          <td>/faɪv taɪmz/</td>
+          <td>خَمْس مَرَّات</td>
+          <td>lima kali</td>
+        </tr>
+<tr>
+  <td>6</td>
+  <td>six times</td>
+  <td>/sɪks taɪmz/</td>
+  <td>سِتّ مَرَّات</td>
+  <td>enam kali</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>seven times</td>
+  <td>/ˈsɛvən taɪmz/</td>
+  <td>سَبْع مَرَّات</td>
+  <td>tujuh kali</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>eight times</td>
+  <td>/eɪt taɪmz/</td>
+  <td>ثَمَانِي مَرَّات</td>
+  <td>delapan kali</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>nine times</td>
+  <td>/naɪn taɪmz/</td>
+  <td>تِسْع مَرَّات</td>
+  <td>sembilan kali</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>ten times</td>
+  <td>/tɛn taɪmz/</td>
+  <td>عَشْر مَرَّات</td>
+  <td>sepuluh kali</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>eleven times</td>
+  <td>/ɪˈlɛvən taɪmz/</td>
+  <td>اَحَدَ عَشَرَ مَرَّة</td>
+  <td>sebelas kali</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>twelve times</td>
+  <td>/twɛlv taɪmz/</td>
+  <td>اِثْنَا عَشَرَ مَرَّة</td>
+  <td>dua belas kali</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>thirteen times</td>
+  <td>/ˌθɜːrˈtiːn taɪmz/</td>
+  <td>ثَلَاثَ عَشَرَ مَرَّة</td>
+  <td>tiga belas kali</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>fourteen times</td>
+  <td>/ˌfɔːrˈtiːn taɪmz/</td>
+  <td>أَرْبَعَ عَشَرَ مَرَّة</td>
+  <td>empat belas kali</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>fifteen times</td>
+  <td>/ˌfɪfˈtiːn taɪmz/</td>
+  <td>خَمْسَ عَشَرَ مَرَّة</td>
+  <td>lima belas kali</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>sixteen times</td>
+  <td>/ˌsɪksˈtiːn taɪmz/</td>
+  <td>سِتَّ عَشَرَ مَرَّة</td>
+  <td>enam belas kali</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>seventeen times</td>
+  <td>/ˌsɛvənˈtiːn taɪmz/</td>
+  <td>سَبْعَ عَشَرَ مَرَّة</td>
+  <td>tujuh belas kali</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>eighteen times</td>
+  <td>/ˌeɪˈtiːn taɪmz/</td>
+  <td>ثَمَانِيَ عَشَرَ مَرَّة</td>
+  <td>delapan belas kali</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td>nineteen times</td>
+  <td>/ˌnaɪnˈtiːn taɪmz/</td>
+  <td>تِسْعَ عَشَرَ مَرَّة</td>
+  <td>sembilan belas kali</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>twenty times</td>
+  <td>/ˈtwɛnti taɪmz/</td>
+  <td>عِشْرُونَ مَرَّة</td>
+  <td>dua puluh kali</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td>twenty-one times</td>
+  <td>/ˈtwɛnti wʌn taɪmz/</td>
+  <td>وَاحِد وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh satu kali</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td>twenty-two times</td>
+  <td>/ˈtwɛnti tuː taɪmz/</td>
+  <td>اِثْنَان وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh dua kali</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td>twenty-three times</td>
+  <td>/ˈtwɛnti θriː taɪmz/</td>
+  <td>ثَلَاث وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh tiga kali</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>twenty-four times</td>
+  <td>/ˈtwɛnti fɔːr taɪmz/</td>
+  <td>أَرْبَع وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh empat kali</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td>twenty-five times</td>
+  <td>/ˈtwɛnti faɪv taɪmz/</td>
+  <td>خَمْس وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh lima kali</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td>twenty-six times</td>
+  <td>/ˈtwɛnti sɪks taɪmz/</td>
+  <td>سِتّ وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh enam kali</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td>twenty-seven times</td>
+  <td>/ˈtwɛnti ˈsɛvən taɪmz/</td>
+  <td>سَبْع وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh tujuh kali</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td>twenty-eight times</td>
+  <td>/ˈtwɛnti eɪt taɪmz/</td>
+  <td>ثَمَانِي وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh delapan kali</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td>twenty-nine times</td>
+  <td>/ˈtwɛnti naɪn taɪmz/</td>
+  <td>تِسْع وَعِشْرُونَ مَرَّة</td>
+  <td>dua puluh sembilan kali</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td>thirty times</td>
+  <td>/ˈθɜːrti taɪmz/</td>
+  <td>ثَلَاثُونَ مَرَّة</td>
+  <td>tiga puluh kali</td>
+</tr>
+
+
+
+
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    © 2025 Belajar Bahasa Inggris & Arab
+  </footer>
+
+  <script>
+    document.getElementById('downloadXlsx').addEventListener('click', function() {
+      let table = document.getElementById('tableData');
+      let wb = XLSX.utils.table_to_book(table, {sheet:"Multiplicative Numbers"});
+      XLSX.writeFile(wb, "multiplicative_numbers.xlsx");
+    });
+  </script>
+</body>
+</html>
